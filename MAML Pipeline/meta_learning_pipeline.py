@@ -215,7 +215,7 @@ class MAMLMetaLearner:
                             diffopt.step(support_loss)
                         query_loss = self._loader_loss(fmodel, task.query, task.x0)
                         
-                        # 🔧 关键修复：使用 torch.autograd.grad 手动计算梯度
+                        #使用 torch.autograd.grad 手动计算梯度
                         # 必须在 with 上下文内，并使用 fmodel.parameters(time=0)
                         grads = torch.autograd.grad(
                             query_loss / len(task_batch),
@@ -233,7 +233,7 @@ class MAMLMetaLearner:
                         
                         epoch_loss += query_loss.item() / len(task_batch)
                 
-                # 🔧 梯度裁剪
+                # 梯度裁剪
                 if self.grad_clip > 0:
                     torch.nn.utils.clip_grad_norm_(self.base_model.parameters(), self.grad_clip)
                 
